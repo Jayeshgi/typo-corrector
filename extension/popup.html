@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Typo Corrector</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/popup.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- ─── Header ─────────────────────────────────── -->
+      <header id="header">
+        <div class="header-left">
+          <div class="logo-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#grad1)" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M2 17L12 22L22 17" stroke="url(#grad1)" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M2 12L12 17L22 12" stroke="url(#grad1)" stroke-width="2" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="grad1" x1="2" y1="2" x2="22" y2="22">
+                  <stop offset="0%" stop-color="#818cf8"/>
+                  <stop offset="100%" stop-color="#c084fc"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <h1>Typo Corrector</h1>
+            <p class="subtitle">AI-Powered • BERT Engine</p>
+          </div>
+        </div>
+        <div id="status-badge" class="badge badge-checking">
+          <span class="badge-dot"></span>
+          <span id="status-text">Checking…</span>
+        </div>
+      </header>
+
+      <!-- ─── Input Area ─────────────────────────────── -->
+      <section id="input-section">
+        <label for="text-input" class="input-label">Paste or type your text</label>
+        <textarea
+          id="text-input"
+          rows="5"
+          placeholder="e.g. I am writting a sentance with typos…"
+          spellcheck="false"
+        ></textarea>
+        <div class="input-footer">
+          <span id="char-count" class="char-count">0 / 5 000</span>
+          <button id="correct-btn" class="btn btn-primary" disabled>
+            <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            Correct
+          </button>
+        </div>
+      </section>
+
+      <!-- ─── Loading ────────────────────────────────── -->
+      <section id="loading-section" class="hidden">
+        <div class="spinner"></div>
+        <p class="loading-text">Analysing with BERT…</p>
+      </section>
+
+      <!-- ─── Results ────────────────────────────────── -->
+      <section id="results-section" class="hidden">
+        <div class="results-header">
+          <h2>Results</h2>
+          <span id="corrections-count" class="tag">0 fixes</span>
+        </div>
+
+        <div id="corrected-text" class="result-box"></div>
+
+        <div id="corrections-list" class="corrections-list">
+          <!-- dynamically filled -->
+        </div>
+
+        <div class="result-actions">
+          <button id="copy-btn" class="btn btn-secondary">
+            <svg class="btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            Copy
+          </button>
+          <button id="clear-btn" class="btn btn-ghost">Clear</button>
+        </div>
+      </section>
+
+      <!-- ─── Error ──────────────────────────────────── -->
+      <section id="error-section" class="hidden">
+        <div class="error-card">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <p id="error-message">Something went wrong.</p>
+        </div>
+      </section>
+
+      <!-- ─── Footer ─────────────────────────────────── -->
+      <footer id="footer">
+        <span>BERT-base-uncased</span>
+        <span>v1.0.0</span>
+      </footer>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

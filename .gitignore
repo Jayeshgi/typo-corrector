@@ -1,0 +1,11 @@
+/backend/models/
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+node_modules/
+.DS_Store
+.vscode/
+.idea/

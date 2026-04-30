@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  typo_corrector_backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: typo_corrector_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - BACKEND_PORT=8000
+    restart: unless-stopped
+    volumes:
+      # Optional: mount a local directory to the container's huggingface cache
+      # to avoid re-downloading if you rebuild the image frequently without cache
+      - huggingface_cache:/app/.cache/huggingface
+
+volumes:
+  huggingface_cache:
